@@ -75,6 +75,9 @@ Plug('nvim-treesitter/nvim-treesitter', { ['tag'] = 'v0.9.3' , ['do'] = ':TSUpda
 -- LSP Support
 Plug('neovim/nvim-lspconfig', { ['tag'] = 'v2.0.0'})
 
+-- floaterm
+Plug('voldikss/vim-floaterm')
+
 -- diagnostic lines
 Plug('https://git.sr.ht/~whynothugo/lsp_lines.nvim')
 
