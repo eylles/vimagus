@@ -272,6 +272,13 @@ vim.diagnostic.config({
   virtual_text = false,
 })
 
+
+require("nui-diagnostic").setup({
+  keymaps = {
+    enabled = true,
+  },
+})
+
 -----------
 -- mason --
 -----------
