@@ -35,6 +35,9 @@ Plug('tpope/vim-repeat')
 Plug('tpope/vim-git')
 Plug('tpope/vim-eunuch')
 
+-- fix for sudo operations within nvim
+Plug('lambdalisue/vim-suda')
+
 -- document writing
 Plug('lervag/vimtex')
 
