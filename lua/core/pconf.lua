@@ -518,6 +518,11 @@ require("noice").setup({
 })
 
 --------------
+-- vim suda --
+--------------
+vim.g.suda_smart_edit = 1
+
+--------------
 -- neo-tree --
 --------------
 require('neo-tree').setup({
