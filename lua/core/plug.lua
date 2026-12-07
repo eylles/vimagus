@@ -84,6 +84,9 @@ Plug('neovim/nvim-lspconfig', { ['tag'] = 'v2.0.0'})
 -- floaterm
 Plug('voldikss/vim-floaterm')
 
+-- vifm
+Plug('vifm/vifm.vim')
+
 -- diagnostic lines
 Plug('https://git.sr.ht/~whynothugo/lsp_lines.nvim')
 
