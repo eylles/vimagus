@@ -37,20 +37,23 @@ augroups(autocmds)
 -- highlight tweaks --
 ----------------------
 vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
-  group = vim.api.nvim_create_augroup('ColorTweaks', {}),
+  group = vim.api.nvim_create_augroup('ColorTweaks', { clear = true }),
   pattern = "*",
   callback = function()
-    local hl
-    hl = vim.print(vim.api.nvim_get_hl(0, { name = "Visual"}))
-    if hl then
-      hl.underline = true
-      hl.bold = true
-      vim.api.nvim_set_hl(0, "MiniCursorwordCurrent", hl)
+    ---@type any
+    local visual = vim.api.nvim_get_hl(0, { name = "Visual", link = false})
+    ---@cast visual vim.api.keyset.highlight
+    if next(visual) ~= nil then
+      visual.underline = true
+      visual.bold = true
+      vim.api.nvim_set_hl(0, "MiniCursorwordCurrent", visual)
     end
-    hl = vim.print(vim.api.nvim_get_hl(0, { name = "Cursor"}))
-    if hl then
-      vim.api.nvim_set_hl(0, "CurSearch", hl)
-      vim.api.nvim_set_hl(0, "MiniCursorword", hl)
+    ---@type any
+    local cursor = vim.api.nvim_get_hl(0, { name = "Cursor", link = false })
+    ---@cast cursor vim.api.keyset.highlight
+    if next(cursor) ~= nil then
+      vim.api.nvim_set_hl(0, "CurSearch", cursor)
+      vim.api.nvim_set_hl(0, "MiniCursorword", cursor)
     end
   end
 })
