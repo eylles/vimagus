@@ -1,7 +1,9 @@
-vim.cmd('source ~/.config/nvim/lua/core/plug-bootstrap.vim')
-
+require ('core.plug-bootstrap')
 require ('core.leader')
 require ('core.plug')
-require ('core.set')
-require ('core.pconf')
-require ('core.conf')
+
+if not vim.g.plug_bootstrapping then
+  require ('core.set')
+  require ('core.pconf')
+  require ('core.conf')
+end
