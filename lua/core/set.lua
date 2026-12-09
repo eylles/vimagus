@@ -40,30 +40,21 @@ opt.formatoptions:remove("1")
 opt.spell = true                              -- enable spellcheck
 opt.spelllang = {"en_us", "es"}               -- languages for spell checking
 
-opt.list = false          -- Show line number
-opt.numberwidth = 2       -- number column width
-opt.signcolumn = 'yes'    -- always show the sign column
-opt.showmatch = true      -- Highlight matching parenthesis
-opt.foldmethod = 'marker' -- Enable folding (default 'foldmarker')
-
+-----------------------
+-- UI and Appearance --
+-----------------------
 opt.cmdheight = 0         -- hide cmd
 opt.showmode = false      -- don't show mode indicator line
-opt.scrolloff = 3         -- scroll offset keep context around cursor
-opt.sidescrolloff = 3     -- scroll offset keep context around cursor
-opt.conceallevel = 0      -- don't automatically collapse markdown and latex
 opt.cursorline = true     -- enable different color for line number (or whole line) of current line
-
-
-
------------------------------------------------------------
--- ui
------------------------------------------------------------
-opt.showmode = false      -- don't show mode indicator line
-
-opt.scrolloff = 5
-opt.signcolumn = "yes"
-
 opt.colorcolumn = "+1"
+opt.numberwidth = 2       -- number column width
+opt.signcolumn = "yes"
+opt.showmatch = true      -- Highlight matching parenthesis
+opt.scrolloff = 5         -- scroll offset keep context around cursor
+opt.sidescrolloff = 3     -- scroll offset keep context around cursor
+opt.foldmethod = 'marker' -- Enable folding (default 'foldmarker')
+opt.conceallevel = 0      -- don't automatically collapse markdown and latex
+
 
 require("neopywal").setup({
     plugins = {
