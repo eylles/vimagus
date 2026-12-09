@@ -80,4 +80,9 @@ vim.filetype.add({
     -- ['*vifmrc'] = 'vim',
     -- ['*.vifm'] = 'vim',
   },
+  extension = {
+    rasi = "rasi",
+    rofi = "rasi",
+    wofi = "rasi",
+  },
 })

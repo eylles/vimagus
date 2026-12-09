@@ -242,13 +242,6 @@ require('nvim-treesitter.configs').setup({
 })
 
 vim.treesitter.language.register("rasi", "rasi")
-vim.filetype.add({
-  extension = {
-    rasi = "rasi",
-    rofi = "rasi",
-    wofi = "rasi",
-  },
-})
 
 --------------
 -- lsp-zero --
