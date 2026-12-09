@@ -2,36 +2,36 @@
 -- for other configurations --
 ------------------------------
 
--- function to set autogroups easily
--- https://github.com/Th3Whit3Wolf/dots/blob/main/private_dot_config/private_nvim/private_lua/private_autocmd.lua
-local function augroups(definitions)
-  for group_name, definition in pairs(definitions) do
-    vim.api.nvim_command("augroup " .. group_name)
-    vim.api.nvim_command("autocmd!")
-    for _, def in ipairs(definition) do
-      local command = table.concat(vim.tbl_flatten({ "autocmd", def }), " ")
-      vim.api.nvim_command(command)
-    end
-    vim.api.nvim_command("augroup END")
-  end
-end
+------------------------------------
+-- Hybrid line numbers per window --
+------------------------------------
+local num_group = vim.api.nvim_create_augroup("NumberToggleConditional", { clear = true })
 
--- Define our autocommands
-local autocmds = {
-  --- Current window has hybrid numbers
-  --- All other windows have absolute numbers
-  numberToggleConditional = {
-    {
-      "BufEnter,FocusGained,InsertLeave,CmdlineLeave", "*",
-      [[if &ft !~# 'dashboard' | set relativenumber | endif]]
-    },
-    {
-      "BufLeave,FocusLost,InsertEnter,CmdlineChanged,CmdlineEnter", "*",
-      [[if &ft !~# 'dashboard' | set norelativenumber | endif]]
-    },
-  },
-}
-augroups(autocmds)
+vim.api.nvim_create_autocmd(
+  { "BufEnter", "FocusGained", "InsertLeave", "CmdlineLeave" },
+  {
+    group = num_group,
+    pattern = "*",
+    callback = function()
+      if vim.bo.filetype ~= "dashboard" and vim.wo.number then
+        vim.wo.relativenumber = true
+      end
+    end,
+  }
+)
+
+vim.api.nvim_create_autocmd(
+  { "BufLeave", "FocusLost", "InsertEnter", "CmdlineChanged", "CmdlineEnter" },
+  {
+    group = num_group,
+    pattern = "*",
+    callback = function()
+      if vim.bo.filetype ~= "dashboard" then
+        vim.wo.relativenumber = false
+      end
+    end,
+  }
+)
 
 ----------------------
 -- highlight tweaks --
