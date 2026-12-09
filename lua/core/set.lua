@@ -16,11 +16,13 @@ opt.mousemoveevent = true
 opt.timeoutlen = 500                          -- time to wait for a mapped sequence to complete in ms
 opt.updatetime = 50
 
-opt.completeopt = {'menu', 'menuone', 'noselect'} -- this is how cmp wants these settings to be
-opt.hlsearch = true                           -- highlight search results
-opt.incsearch = true                          -- highlight search results
+-------------------------
+-- Search and Complete --
+-------------------------
 opt.ignorecase = true                         -- Ignore case letters when search
 opt.smartcase = true                          -- Ignore lowercase for the whole pattern
+opt.completeopt = {'menu', 'menuone', 'noselect'} -- this is how cmp wants these settings to be
+
 opt.spell = true                              -- enable spellcheck
 opt.spelllang = {"en_us", "es"}               -- languages for spell checking
 
