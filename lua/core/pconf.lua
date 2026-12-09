@@ -177,10 +177,6 @@ vim.g.vimwiki_conceallevel = 1
 -----------------
 require('mini.indentscope').setup()
 
----------------
--- gitgutter --
----------------
-vim.g.gitgutter_enabled = 1
 
 ---------------------------------------
 -- comfortable motions and animation --

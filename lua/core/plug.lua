@@ -46,7 +46,6 @@ Plug('ibhagwan/smartyank.nvim')
 Plug('gennaro-tedesco/nvim-peekup')
 
 -- git
-Plug('airblade/vim-gitgutter')
 Plug('jreybert/vimagit')
 
 -- risc v asm syntax
