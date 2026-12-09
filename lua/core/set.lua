@@ -23,6 +23,17 @@ opt.ignorecase = true                         -- Ignore case letters when search
 opt.smartcase = true                          -- Ignore lowercase for the whole pattern
 opt.completeopt = {'menu', 'menuone', 'noselect'} -- this is how cmp wants these settings to be
 
+--------------------------------
+-- Indentation and Formatting --
+--------------------------------
+opt.expandtab = true      -- Use spaces instead of tabs
+opt.tabstop = 4           -- 1 tab == 4 spaces
+opt.shiftwidth = 4        -- Shift 4 spaces when tab
+opt.softtabstop = 4
+opt.smartindent = true    -- Autoindent new lines
+opt.wrap = true
+opt.formatoptions:remove("1")
+
 opt.spell = true                              -- enable spellcheck
 opt.spelllang = {"en_us", "es"}               -- languages for spell checking
 
@@ -39,20 +50,7 @@ opt.sidescrolloff = 3     -- scroll offset keep context around cursor
 opt.conceallevel = 0      -- don't automatically collapse markdown and latex
 opt.cursorline = true     -- enable different color for line number (or whole line) of current line
 
-opt.expandtab = true      -- Use spaces instead of tabs
-opt.tabstop = 4           -- 1 tab == 4 spaces
-opt.shiftwidth = 4        -- Shift 4 spaces when tab
-opt.softtabstop = 4
-opt.smartindent = true    -- Autoindent new lines
-opt.autoindent = true     -- match previous line indent when doinng O or o
 
-opt.wrap = true
-
-opt.formatoptions:remove("1")
-
-
---vim.opt.hlsearch = false
---vim.opt.incsearch = true
 
 -----------------------------------------------------------
 -- ui
