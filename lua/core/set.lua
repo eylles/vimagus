@@ -1,3 +1,7 @@
+---------------------
+-- Option Settings --
+---------------------
+
 local opt = vim.opt -- Set options (global/buffer/windows-scoped)
 
 -----------
@@ -9,9 +13,9 @@ opt.undodir = os.getenv("HOME") .. "/.config/vim/undodir"
 opt.autoread = true       -- Automatically reread the file if a change was detected outside of vim
 opt.isfname:append("@-@") -- recognize scoped package paths as filenames
 
------------------------------------------------------------
--- General
------------------------------------------------------------
+-------------
+-- General --
+-------------
 opt.mousemoveevent = true
 opt.timeoutlen = 500                          -- time to wait for a mapped sequence to complete in ms
 opt.updatetime = 50
@@ -56,6 +60,9 @@ opt.foldmethod = 'marker' -- Enable folding (default 'foldmarker')
 opt.conceallevel = 0      -- don't automatically collapse markdown and latex
 
 
+-----------------
+-- colorscheme --
+-----------------
 require("neopywal").setup({
     plugins = {
       rainbow = true,
