@@ -34,6 +34,9 @@ opt.smartindent = true    -- Autoindent new lines
 opt.wrap = true
 opt.formatoptions:remove("1")
 
+----------------
+-- Spellcheck --
+----------------
 opt.spell = true                              -- enable spellcheck
 opt.spelllang = {"en_us", "es"}               -- languages for spell checking
 
