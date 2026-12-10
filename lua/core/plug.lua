@@ -65,8 +65,9 @@ Plug('nvim-lua/plenary.nvim')
 Plug('MunifTanjim/nui.nvim')
 Plug('nvim-neo-tree/neo-tree.nvim', { ['branch'] = 'v3.x'})
 
--- diagnostics
-Plug('iilw/nui-diagnostic.nvim')
+-- diagnostic lines
+Plug('https://git.sr.ht/~whynothugo/lsp_lines.nvim')
+
 
 Plug('folke/noice.nvim')
 
@@ -84,9 +85,6 @@ Plug('voldikss/vim-floaterm')
 
 -- vifm
 Plug('vifm/vifm.vim')
-
--- diagnostic lines
-Plug('https://git.sr.ht/~whynothugo/lsp_lines.nvim')
 
 -- Autocompletion
 Plug('hrsh7th/cmp-nvim-lsp')
