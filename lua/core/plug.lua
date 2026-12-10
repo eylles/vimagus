@@ -106,9 +106,6 @@ Plug('onsails/lspkind.nvim')
 Plug('L3MON4D3/LuaSnip')
 Plug('rafamadriz/friendly-snippets')
 
--- lsp-zerp
-Plug('VonHeikemen/lsp-zero.nvim', { ['branch'] = 'v3.x'})
-
 -- mason
 Plug('williamboman/mason.nvim', { ['tag'] = 'v1.11.0'})
 Plug('williamboman/mason-lspconfig.nvim', { ['tag'] = 'v1.32.0'})
