@@ -48,7 +48,10 @@ vim.keymap.set("n", "<leader>be", ":edit ", {desc = "edit file in new buffer"})
 
 vim.keymap.set("n", "<leader>bl", vim.cmd.ls, {desc = "show all buffers"})
 
-vim.keymap.set("n", "<Leader>l", require("lsp_lines").toggle, {desc = "toggle lsp lines"})
+vim.keymap.set("n", "<Leader>l",
+  function() require("lsp_lines").toggle() end,
+  {desc = "toggle lsp lines"}
+)
 
 vim.keymap.set("n", "<Leader>M", vim.cmd.Magit, {remap = true, desc = "Open Magit"})
 
