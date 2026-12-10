@@ -59,10 +59,10 @@ vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("VimagitColors", { clear = true }),
-  pattern = "magit",
+  group = vim.api.nvim_create_augroup("VimGitColors", { clear = true }),
+  pattern = { "magit", "git", "diff" },
   callback = function()
-    -- Preserve vimagit diff colors via mini.diff highlight groups
+    -- diff colors according to colorscheme via mini.diff highlight groups
     -- gitgutter group
     vim.api.nvim_set_hl(0, "GitGutterAdd",    { link = "MiniDiffSignAdd" })
     vim.api.nvim_set_hl(0, "GitGutterChange", { link = "MiniDiffSignChange" })
