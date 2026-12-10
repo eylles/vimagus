@@ -159,6 +159,16 @@ require('mini.operators').setup()
 ----------------
 require('mini.bracketed').setup()
 
+----------
+-- diff --
+----------
+require('mini.diff').setup({
+  view = {
+    style = 'sign',
+    signs = { add = '+', change = '~', delete = '-' },
+  },
+})
+
 --------------------
 -- tmux navigator --
 --------------------
