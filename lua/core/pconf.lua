@@ -253,15 +253,24 @@ require('nvim-treesitter.configs').setup({
 
 vim.treesitter.language.register("rasi", "rasi")
 
---------------
--- lsp-zero --
---------------
-local lsp_zero = require('lsp-zero')
-
--- lsp_zero.extend_lspconfig()
-lsp_zero.on_attach(function(client, bufnr)
-  lsp_zero.default_keymaps({buffer = bufnr})
-end)
+---------------
+-- lsp setup --
+---------------
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
+  callback = function(ev)
+    local map = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf }) end
+    map('n', 'gd', vim.lsp.buf.definition)
+    map('n', 'gD', vim.lsp.buf.declaration)
+    map('n', 'gi', vim.lsp.buf.implementation)
+    map('n', 'go', vim.lsp.buf.type_definition)
+    map('n', 'gr', vim.lsp.buf.references)
+    map('n', 'gs', vim.lsp.buf.signature_help)
+    map('n', '<F2>', vim.lsp.buf.rename)
+    map({ 'n', 'x' }, '<F3>', function() vim.lsp.buf.format({ async = true }) end)
+    map('n', '<F4>', vim.lsp.buf.code_action)
+  end,
+})
 
 require('lspconfig').lua_ls.setup({})
 
@@ -333,7 +342,6 @@ require('mason-lspconfig').setup({
 local lspkind = require('lspkind')
 local cmp = require('cmp')
 local luasnip = require('luasnip')
-local cmp_action = lsp_zero.cmp_action()
 
 cmp.setup({
   window = {
