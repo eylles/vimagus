@@ -43,7 +43,6 @@ Plug('lervag/vimtex')
 
 -- smart yanking
 Plug('ibhagwan/smartyank.nvim')
-Plug('gennaro-tedesco/nvim-peekup')
 
 -- git
 Plug('jreybert/vimagit')
