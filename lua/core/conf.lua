@@ -58,6 +58,26 @@ vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
   end
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("VimagitColors", { clear = true }),
+  pattern = "magit",
+  callback = function()
+    -- Preserve vimagit diff colors via mini.diff highlight groups
+    -- gitgutter group
+    vim.api.nvim_set_hl(0, "GitGutterAdd",    { link = "MiniDiffSignAdd" })
+    vim.api.nvim_set_hl(0, "GitGutterChange", { link = "MiniDiffSignChange" })
+    vim.api.nvim_set_hl(0, "GitGutterDelete", { link = "MiniDiffSignDelete" })
+    -- diff hl group
+    vim.api.nvim_set_hl(0, "diffAdded",       { link = "MiniDiffSignAdd" })
+    vim.api.nvim_set_hl(0, "diffRemoved",     { link = "MiniDiffSignDelete" })
+    vim.api.nvim_set_hl(0, "diffChanged",     { link = "MiniDiffSignChange" })
+    -- magit hl group
+    vim.api.nvim_set_hl(0, "magitDiffAdd",    { link = "MiniDiffSignAdd" })
+    vim.api.nvim_set_hl(0, "magitDiffDelete", { link = "MiniDiffSignDelete" })
+    vim.api.nvim_set_hl(0, "magitDiffChange", { link = "MiniDiffSignChange" })
+  end,
+})
+
 ------------------------------------
 -- Remember last position in file --
 ------------------------------------
