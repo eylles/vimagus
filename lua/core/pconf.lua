@@ -119,11 +119,6 @@ require('mini.basics').setup( {
 ------------------
 require('mini.fuzzy').setup()
 
---------------
--- hlsearch --
---------------
-require('hlsearch').setup()
-
 ----------------
 -- cursorword --
 ----------------

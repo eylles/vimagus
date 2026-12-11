@@ -50,9 +50,6 @@ Plug('jreybert/vimagit')
 -- risc v asm syntax
 Plug('henry-hsieh/riscv-asm-vim')
 
--- search highlight
-Plug('glepnir/hlsearch.nvim')
-
 -- tabulation auto align
 Plug('godlygeek/tabular')
 
