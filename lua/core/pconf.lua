@@ -362,13 +362,16 @@ local fallback_sources = {
   },
   { name = 'buffer-lines', keyword_length = 4, max_item_count = 5 },
   { name = 'treesitter', keyword_length = 3, max_item_count = 10 },
-  {
+}
+
+if vim.env.TMUX and vim.env.TMUX ~= '' then
+  table.insert(fallback_sources, {
     name = 'tmux',
     keyword_length = 3,
     max_item_count = 10,
     option = { all_panes = true, capture_history = true },
-  },
-}
+  })
+end
 
 cmp.setup({
   window = {
