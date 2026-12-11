@@ -371,19 +371,43 @@ cmp.setup({
       end
     end),
   }),
-  sources = {
-    {name = 'path'},
-    {name = 'nvim_lsp'},
-    {name = 'nvim_lua'},
-    {name = 'buffer', option = { get_bufnrs = function() return vim.api.nvim_list_bufs() end }},
-    {name = 'buffer-lines'},
-    {name = 'nvim_lsp_signature_help'},
-    {name = 'treesitter'},
-    {name = 'omni', option = { disable_omnifuncs = { 'v:lua.vim.lsp.omnifunc' }}},
-    {name = 'luasnip', option = { show_autosnippets = true }},
-    {name = 'tmux', option = { all_panes = true, capture_history = true,}},
-    {name = "dotenv"},
-  },
+  sources = cmp.config.sources({
+    -- Group 1: Fast, context-aware sources
+    { name = 'nvim_lsp_signature_help' },
+    { name = 'nvim_lsp' },
+    { name = 'luasnip', option = { show_autosnippets = true } },
+    { name = 'nvim_lua' },
+    { name = 'path' },
+    { name = 'omni', option = { disable_omnifuncs = { 'v:lua.vim.lsp.omnifunc' } } },
+    { name = 'dotenv', keyword_length = 2 },
+  }, {
+    -- Group 2: Text/fallback sources (only shown when Group 1 has no matches, >= 3 chars)
+    {
+      name = 'buffer',
+      keyword_length = 3,
+      max_item_count = 10,
+      option = {
+        get_bufnrs = function()
+          local bufs = {}
+          for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            local byte_size = vim.api.nvim_buf_get_offset(buf, vim.api.nvim_buf_line_count(buf))
+            if byte_size < 1024 * 100 then -- skip buffers > 100 KB
+              bufs[#bufs + 1] = buf
+            end
+          end
+          return bufs
+        end,
+      },
+    },
+    { name = 'buffer-lines', keyword_length = 4, max_item_count = 5 },
+    { name = 'treesitter', keyword_length = 3, max_item_count = 10 },
+    {
+      name = 'tmux',
+      keyword_length = 3,
+      max_item_count = 10,
+      option = { all_panes = true, capture_history = true },
+    },
+  }),
   formatting = {
     fields = { 'abbr', 'icon', 'kind', 'menu' },
     format = lspkind.cmp_format({
