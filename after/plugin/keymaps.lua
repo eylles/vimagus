@@ -99,8 +99,6 @@ vim.keymap.set("n", "<S-Tab>", vim.cmd.bprevious, {silent = true, desc = "previo
 -- copy over highlighted
 vim.keymap.set("x", "<leader>p", "\"_dp", { desc = "copy over highlighted"})
 
-vim.keymap.set("n", "Q", "<nop>")
-
 -- replace selected
 vim.keymap.set(
   "n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
