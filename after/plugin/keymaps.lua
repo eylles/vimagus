@@ -109,7 +109,3 @@ vim.keymap.set(
   "n", "<leader>x", "<cmd>!chmod +x %<CR>",
   { silent = true, desc = "make script executable" }
 )
-
--- load vimscript defined keymaps
-
-vim.cmd('source ~/.config/nvim/after/plugin/keymaps.vim')
