@@ -55,9 +55,7 @@ Plug('godlygeek/tabular')
 
 -- filetree
 Plug('nvim-tree/nvim-web-devicons')
-Plug('nvim-lua/plenary.nvim')
 Plug('MunifTanjim/nui.nvim')
-Plug('nvim-neo-tree/neo-tree.nvim', { ['branch'] = 'v3.x'})
 
 -- diagnostic lines
 Plug('https://git.sr.ht/~whynothugo/lsp_lines.nvim')
