@@ -12,8 +12,9 @@ function! floaterm#wrapper#vifm#(cmd, jobopts, config) abort
   let original_dir = getcwd()
   execute 'lcd' fnameescape(floaterm#util#bufdir())
 
+  let vifm_bin = get(g:, 'floaterm_vifm_cmd', 'vifm')
   let cmdlist = split(a:cmd)
-  let cmd = 'vifm --choose-files "' . s:vifm_tmpfile . '"'
+  let cmd = vifm_bin . ' --choose-files "' . s:vifm_tmpfile . '"'
   if len(cmdlist) > 1
     let cmd .= ' ' . join(cmdlist[1:], ' ')
   else
