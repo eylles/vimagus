@@ -10,7 +10,7 @@ vim.keymap.set("n", "J", "mzJ`z", {desc = "Join line below"})
 
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, {desc = "toggle undotree"})
 
-vim.keymap.set("n", "<leader>n", '<Cmd>Neotree toggle<CR>', {desc = "toggle neotree"})
+vim.keymap.set("n", "<leader>n", "<cmd>leftabove vertical 120Vifm<CR>", { desc = "open vifm sidebar" })
 
 ---------------
 -- mini pick --

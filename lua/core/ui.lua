@@ -172,13 +172,6 @@ require("noice").setup({
   }
 })
 
---------------
--- neo-tree --
---------------
-require('neo-tree').setup({
-  close_if_last_window = true,
-})
-
 -------------
 -- lualine --
 -------------

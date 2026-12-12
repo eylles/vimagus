@@ -145,3 +145,8 @@ vim.g.suda_smart_edit = 1
 -- files --
 -----------
 require('mini.pick').setup()
+
+----------
+-- vifm --
+----------
+vim.g.vifm_embed_split = 1
