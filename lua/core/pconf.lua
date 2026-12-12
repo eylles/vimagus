@@ -150,3 +150,6 @@ require('mini.pick').setup()
 -- vifm --
 ----------
 vim.g.vifm_embed_split = 1
+if vim.fn.executable("vifmrun") == 1 then
+  vim.g.vifm_exec = "vifmrun"
+end
