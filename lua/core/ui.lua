@@ -1,0 +1,413 @@
+----------------
+-- ui configs --
+----------------
+
+---------------
+-- colorizer --
+---------------
+require'colorizer'.setup({
+  filetypes = { "*" },
+  user_default_options = {
+    RGB = true, -- #RGB hex codes
+    RRGGBB = true, -- #RRGGBB hex codes
+    names = true, -- "Name" codes like Blue or blue
+    RRGGBBAA = true, -- #RRGGBBAA hex codes
+    AARRGGBB = true, -- 0xAARRGGBB hex codes
+    rgb_fn = true, -- CSS rgb() and rgba() functions
+    hsl_fn = true, -- CSS hsl() and hsla() functions
+    css = true, -- Enable all CSS features: rgb_fn, hsl_fn, names, RGB, RRGGBB
+    css_fn = true, -- Enable all CSS *functions*: rgb_fn, hsl_fn
+    -- Available modes for `mode`: foreground, background,  virtualtext
+    mode = "background", -- Set the display mode.
+    -- Available methods are false / true / "normal" / "lsp" / "both"
+    -- True is same as normal
+    tailwind = true, -- Enable tailwind colors
+    -- parsers can contain values used in |user_default_options|
+    sass = { enable = true, parsers = { "css" }, }, -- Enable sass colors
+    virtualtext = "■",
+    -- update color values even if buffer is not focused
+    -- example use: cmp_menu, cmp_docs
+    always_update = false
+  },
+  -- all the sub-options of filetypes apply to buftypes
+  buftypes = {},
+})
+
+----------------
+-- cursorword --
+----------------
+require('mini.cursorword').setup()
+
+----------
+-- diff --
+----------
+require('mini.diff').setup({
+  view = {
+    style = 'sign',
+    signs = { add = '+', change = '~', delete = '-' },
+  },
+})
+
+-----------------
+-- indentscope --
+-----------------
+require('mini.indentscope').setup()
+
+---------------------------------------
+-- comfortable motions and animation --
+---------------------------------------
+require('mini.animate').setup({
+  scroll = {
+    timing = function(_, n) return math.min(350 / n, 5) end,
+  }
+})
+
+------------------
+-- command line --
+------------------
+require("noice").setup({
+  cmdline = {
+    enabled = true, -- enables the Noice cmdline UI
+    view = "cmdline_popup", -- view for rendering the cmdline. Change to `cmdline` to get a classic cmdline at the bottom
+    opts = {}, -- global options for the cmdline. See section on views
+    ---@type table<string, CmdlineFormat>
+    format = {
+      -- conceal: (default=true) This will hide the text in the cmdline that matches the pattern.
+      -- view: (default is cmdline view)
+      -- opts: any options passed to the view
+      -- icon_hl_group: optional hl_group for the icon
+      -- title: set to anything or empty string to hide
+      cmdline = { pattern = "^:", icon = "", lang = "vim", conceal = false },
+      search_down = { kind = "search", pattern = "^/", lang = "regex" },
+      search_up = { kind = "search", pattern = "^%?", lang = "regex" },
+      filter = { pattern = "^:%s*!", lang = "bash", conceal = false, title = "Shell" },
+      lua = { pattern = { "^:%s*lua%s+", "^:%s*lua%s*=%s*", "^:%s*=%s*" }, lang = "lua", conceal = false },
+      help = { pattern = "^:%s*he?l?p?%s+" },
+      input = { view = "cmdline_input", icon = "> "}, -- Used by input()
+      -- lua = false, -- to disable a format, set to `false`
+    },
+  },
+  messages = {
+    -- NOTE: If you enable messages, then the cmdline is enabled automatically.
+    -- This is a current Neovim limitation.
+    enabled = true, -- enables the Noice messages UI
+    view = "notify", -- default view for messages
+    view_error = "notify", -- view for errors
+    view_warn = "notify", -- view for warnings
+    view_history = "messages", -- view for :messages
+    view_search = "mini", -- view for search count messages. Set to `false` to disable
+  },
+  notify = {
+    -- Noice can be used as `vim.notify` so you can route any notification like other messages
+    -- Notification messages have their level and other properties set.
+    -- event is always "notify" and kind can be any log level as a string
+    -- The default routes will forward notifications to nvim-notify
+    -- Benefit of using Noice for this is the routing and consistent history view
+    enabled = true,
+    view = "notify",
+  },
+  popupmenu = {
+    enabled = true, -- enables the Noice popupmenu UI
+    ---@type 'nui'|'cmp'
+    backend = "nui", -- backend to use to show regular cmdline completions
+    ---@type NoicePopupmenuItemKind|false
+    -- Icons for completion item kinds (see defaults at noice.config.icons.kinds)
+    kind_icons = {}, -- set to `false` to disable icons
+  },
+  -- default options for require('noice').redirect
+  -- see the section on Command Redirection
+  ---@type NoiceRouteConfig
+  redirect = {
+    view = "popup",
+    filter = {
+      event = "msg_show",
+    },
+  },
+  lsp = {
+    -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
+    override = {
+      ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+      ["vim.lsp.util.stylize_markdown"] = true,
+      ["cmp.entry.get_documentation"] = true, -- requires hrsh7th/nvim-cmp
+    },
+  },
+  -- you can enable a preset for easier configuration
+  presets = {
+    bottom_search = false, -- use a classic bottom cmdline for search
+    command_palette = true, -- position the cmdline and popupmenu together
+    long_message_to_split = true, -- long messages will be sent to a split
+    inc_rename = false, -- enables an input dialog for inc-rename.nvim
+    lsp_doc_border = true, -- add a border to hover docs and signature help
+  },
+  views = {
+    notify = {
+      backend = "notify",
+      replace = true,
+      merge = true,
+    },
+  },
+  routes = {
+    {
+      view = "notify",
+      filter = { event = "msg_showmode" },
+    },
+    {
+      view = 'notify',
+      filter = {
+        event = 'msg_showcmd',
+        any = {
+          { find = '[mq]$' }
+        },
+      },
+    },
+    {
+      view = 'notify',
+      filter = {
+        event = 'msg_showmode',
+        any = {
+          { find = 'recording' },
+        },
+      },
+    },
+  }
+})
+
+--------------
+-- neo-tree --
+--------------
+require('neo-tree').setup({
+  close_if_last_window = true,
+})
+
+-------------
+-- lualine --
+-------------
+
+--separators table
+local separators = {
+  triangle = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  round = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  slant1 = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  slant2 = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  fire = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  block = {
+    lsep="",
+    rsep="",
+    alsep="",
+    arsep="",
+  },
+  none = {
+    lsep="",
+    rsep="",
+    alsep="|",
+    arsep="|",
+  },
+}
+
+-- get separators from config
+
+local conf_home_dir = os.getenv('XDG_CONFIG_HOME')
+if not conf_home_dir then
+  conf_home_dir = os.getenv('HOME') .. '/.config'
+end
+
+local sep_conf = conf_home_dir .. '/shell/promptrc'
+
+-- see if the file exists
+local function file_exists(file)
+  local f = io.open(file, "rb")
+  if f then f:close() end
+  return f ~= nil
+end
+
+-- this is probably inefficient since
+-- it uses io instead of doing this in
+-- some async manner... oh well
+local function read_config(file)
+  local k, v
+  if not file_exists(file) then return nil end
+  for line in io.lines(file) do
+    k,v = line:match('^([^=]+)=(.+)$')
+    if k == 'septype' then
+      return v
+    end
+  end
+end
+
+local sept_style = read_config(sep_conf) or 'none'
+
+sept_style = string.lower(sept_style)
+
+if sept_style == 'classic' then sept_style = 'triangle' end
+
+local sep_s_l = separators[sept_style]['lsep']
+local sep_s_r = separators[sept_style]['rsep']
+local sep_c_l = separators[sept_style]['alsep']
+local sep_c_r = separators[sept_style]['arsep']
+
+local location = function()
+  return "ln:" .. "%l" .. " " .. "cl:" .. "%v"
+end
+require('lualine').setup {
+  options = {
+    icons_enabled = true,
+    theme = 'neopywal',
+    -- theme = 'auto',
+    component_separators = { left = sep_c_l, right = sep_c_r},
+    section_separators = { left = sep_s_l, right = sep_s_r},
+    disabled_filetypes = {
+      statusline = {},
+      winbar = {},
+    },
+    ignore_focus = {},
+    always_divide_middle = true,
+    always_show_tabline = true,
+    globalstatus = false,
+    refresh = {
+      statusline = 1000,
+      tabline = 1000,
+      winbar = 1000,
+    }
+  },
+  sections = {
+    lualine_a = {'mode'},
+    lualine_b = {'branch', 'diff', 'diagnostics'},
+    lualine_c = {{'filename', file_status = true, path = 3}},
+    lualine_x = {'searchcount','selectioncount','encoding', 'fileformat', 'filetype'},
+    lualine_y = {'progress'},
+    lualine_z = {location}
+  },
+  inactive_sections = {
+    lualine_a = {},
+    lualine_b = {},
+    lualine_c = {{'filename', file_status = true, path = 3}},
+    lualine_x = {'filetype'},
+    lualine_y = {},
+    lualine_z = {location}
+  },
+  tabline = {
+    lualine_a = {{'buffers', symbols = { alternate_file = '# ' }}},
+    lualine_b = {},
+    lualine_c = {},
+    lualine_x = {},
+    lualine_y = {},
+    lualine_z = {}
+  },
+  winbar = {},
+  inactive_winbar = {},
+  extensions = {}
+}
+
+------------------
+-- start screen --
+------------------
+require('mini.starter').setup({
+  header = function()
+    local v = vim.version()
+    local finalimage = ""
+    local versionstring = string.format("               Neovim %d.%d.%d", v.major, v.minor, v.patch)
+    local image = [[
+┌───────────────────────────────────────────────────┐
+│                                                   │
+│  ▄    ▄   ▀    ▄    ▄                             │
+│  ▀▄  ▄▀ ▄▄▄    ██  ██  ▄▄▄    ▄▄▄▄  ▄   ▄   ▄▄▄   │
+│   █  █    █    █ ██ █ ▀   █  █▀ ▀█  █   █  █   ▀  │
+│   ▀▄▄▀    █    █ ▀▀ █ ▄▀▀▀█  █   █  █   █   ▀▀▀▄  │
+│    ██   ▄▄█▄▄  █    █ ▀▄▄▀█  ▀█▄▀█  ▀▄▄▀█  ▀▄▄▄▀  │
+│                               ▄  █                │
+│                                ▀▀                 │
+└───────────────────────────────────────────────────┘
+
+]]
+    finalimage = image .. versionstring
+    return finalimage
+  end
+})
+
+--------------
+-- miniclue --
+--------------
+local miniclue = require('mini.clue')
+miniclue.setup({
+  triggers = {
+    -- Leader triggers
+    { mode = 'n', keys = '<Leader>' },
+    { mode = 'x', keys = '<Leader>' },
+    { mode = 'v', keys = '<Leader>' },
+
+    -- Built-in completion
+    { mode = 'i', keys = '<C-x>' },
+
+    -- `g` key
+    { mode = 'n', keys = 'g' },
+    { mode = 'x', keys = 'g' },
+
+    -- Marks
+    { mode = 'n', keys = "'" },
+    { mode = 'n', keys = '`' },
+    { mode = 'x', keys = "'" },
+    { mode = 'x', keys = '`' },
+
+    -- Registers
+    { mode = 'n', keys = '"' },
+    { mode = 'x', keys = '"' },
+    { mode = 'i', keys = '<C-r>' },
+    { mode = 'c', keys = '<C-r>' },
+
+    -- Window commands
+    { mode = 'n', keys = '<C-w>' },
+
+    -- `z` key
+    { mode = 'n', keys = 'z' },
+    { mode = 'x', keys = 'z' },
+
+    -- Bracketed
+    { mode = 'n', keys = '[' },
+    { mode = 'n', keys = ']' },
+  },
+
+  clues = {
+    -- Enhance this by adding descriptions for <Leader> mapping groups
+    { mode = 'n', keys = '<leader>b', desc = 'Buffers' },
+    miniclue.gen_clues.builtin_completion(),
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.marks(),
+    miniclue.gen_clues.registers(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.z(),
+  },
+
+  window = {
+    -- Delay before showing clue window
+    delay = 600,
+    -- Keys to scroll inside the clue window
+    scroll_down = '<C-d>',
+    scroll_up = '<C-u>',
+    config = { width = 'auto', },
+  },
+})

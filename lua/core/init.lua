@@ -13,5 +13,6 @@ if not vim.g.plug_bootstrapping then
   require ('core.lsp')
   require ('core.completion')
   require ('core.pconf')
+  require ('core.ui')
   require ('core.conf')
 end
