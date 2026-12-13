@@ -50,9 +50,6 @@ Plug('jreybert/vimagit')
 -- risc v asm syntax
 Plug('henry-hsieh/riscv-asm-vim')
 
--- tabulation auto align
-Plug('godlygeek/tabular')
-
 -- filetree
 Plug('nvim-tree/nvim-web-devicons')
 Plug('MunifTanjim/nui.nvim')
