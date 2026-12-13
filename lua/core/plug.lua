@@ -17,18 +17,18 @@ Plug('NvChad/nvim-colorizer.lua')
 -- rainbow delimiters
 Plug('HiPhish/rainbow-delimiters.nvim')
 
--- undo tree
-Plug('mbbill/undotree')
+-- undo tree (loads when pressing <leader>u / :UndotreeToggle)
+Plug('mbbill/undotree', { ['on'] = 'UndotreeToggle' })
 
--- csv shenanigans
-Plug('chrisbra/csv.vim')
+-- csv shenanigans (loads on .csv files or CSV commands)
+Plug('chrisbra/csv.vim', { ['for'] = 'csv', ['on'] = { 'CSVTabularize', 'ArrangeColumn' } })
 
 -- awesome integration
 Plug('intrntbrn/awesomewm-vim-tmux-navigator')
 
--- wiki
-Plug('mattn/calendar-vim')
-Plug('vimwiki/vimwiki')
+-- wiki & calendar (loads on .wiki files or wiki/calendar commands)
+Plug('mattn/calendar-vim', { ['on'] = { 'Calendar', 'CalendarH', 'CalendarVR', 'CalendarT' } })
+Plug('vimwiki/vimwiki', { ['for'] = 'vimwiki', ['on'] = { 'VimwikiIndex', 'VimwikiDiaryIndex', 'VimwikiMakeDiaryNote' } })
 
 -- tpope goodness
 Plug('tpope/vim-repeat')
@@ -38,17 +38,17 @@ Plug('tpope/vim-eunuch')
 -- fix for sudo operations within nvim
 Plug('lambdalisue/vim-suda')
 
--- document writing
-Plug('lervag/vimtex')
+-- document writing (loads only for LaTeX / BibTeX files)
+Plug('lervag/vimtex', { ['for'] = { 'tex', 'plaintex', 'bib' } })
 
 -- smart yanking
 Plug('ibhagwan/smartyank.nvim')
 
--- git
-Plug('jreybert/vimagit')
+-- git (loads when opening Magit with <Leader>M)
+Plug('jreybert/vimagit', { ['on'] = { 'Magit', 'MagitOnly' } })
 
--- risc v asm syntax
-Plug('henry-hsieh/riscv-asm-vim')
+-- risc v asm syntax (loads only for RISC-V / assembly files)
+Plug('henry-hsieh/riscv-asm-vim', { ['for'] = { 'riscv', 'asm' } })
 
 -- filetree
 Plug('nvim-tree/nvim-web-devicons')
@@ -69,8 +69,8 @@ Plug('nvim-treesitter/nvim-treesitter', { ['tag'] = 'v0.9.3' , ['do'] = ':TSUpda
 -- LSP Support
 Plug('neovim/nvim-lspconfig', { ['tag'] = 'v2.0.0'})
 
--- floaterm
-Plug('voldikss/vim-floaterm')
+-- floaterm (loads when running :FloatermNew / <leader>n)
+Plug('voldikss/vim-floaterm', { ['on'] = { 'FloatermNew', 'FloatermToggle' } })
 
 -- vifm
 Plug('vifm/vifm.vim')
