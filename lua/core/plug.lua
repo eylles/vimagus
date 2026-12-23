@@ -15,7 +15,7 @@ Plug('dhruvasagar/vim-table-mode')
 Plug('NvChad/nvim-colorizer.lua')
 
 -- rainbow delimiters
-Plug('HiPhish/rainbow-delimiters.nvim')
+Plug('HiPhish/rainbow-delimiters.nvim', { ['tag'] = 'v0.12.0'})
 
 -- undo tree (loads when pressing <leader>u / :UndotreeToggle)
 Plug('mbbill/undotree', { ['on'] = 'UndotreeToggle' })
