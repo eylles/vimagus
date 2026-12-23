@@ -39,7 +39,7 @@ Plug('tpope/vim-eunuch')
 Plug('lambdalisue/vim-suda')
 
 -- document writing (loads only for LaTeX / BibTeX files)
-Plug('lervag/vimtex', { ['for'] = { 'tex', 'plaintex', 'bib' } })
+Plug('lervag/vimtex', { ['tag'] = 'v2.18', ['for'] = { 'tex', 'plaintex', 'bib' } })
 
 -- smart yanking
 Plug('ibhagwan/smartyank.nvim')
