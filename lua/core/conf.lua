@@ -60,7 +60,7 @@ vim.api.nvim_create_autocmd({"VimEnter", "ColorScheme"}, {
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("VimGitColors", { clear = true }),
-  pattern = { "magit", "git", "diff", "gitsendemail" },
+  pattern = { "magit", "git", "diff", "gitsendemail", "*git*" },
   callback = function()
     -- diff colors according to colorscheme via mini.diff highlight groups
     -- gitgutter group
