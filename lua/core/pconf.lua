@@ -150,6 +150,7 @@ require('mini.pick').setup()
 -- vifm --
 ----------
 
+vim.g.floaterm_opener = "edit"
 vim.g.vifm_embed_split = 1
 if vim.fn.executable("vifmrun") == 1 then
   vim.g.vifm_exec = "vifmrun"
