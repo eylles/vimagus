@@ -107,6 +107,23 @@ vim.on_key(function(char)
   end
 end, vim.api.nvim_create_namespace("auto_hlsearch"))
 
+----------------------------------------
+-- Open vifm when launching on a dir --
+----------------------------------------
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = vim.api.nvim_create_augroup("HijackDirectory", { clear = true }),
+  callback = function(args)
+    local path = vim.api.nvim_buf_get_name(args.buf)
+    if path ~= "" and vim.fn.isdirectory(path) == 1 then
+      -- Replace the directory buffer with an empty scratch buffer so netrw doesn't trigger
+      vim.cmd.enew()
+      vim.api.nvim_buf_delete(args.buf, { force = true })
+      -- Open Floaterm vifm (which uses your vifmrun wrapper) in that directory
+      vim.cmd("leftabove vertical 140Vifm " .. vim.fn.fnameescape(path))
+    end
+  end,
+})
+
 --------------------
 -- treat files as --
 --------------------
